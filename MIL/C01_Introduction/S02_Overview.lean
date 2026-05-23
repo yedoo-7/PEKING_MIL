@@ -1,14 +1,29 @@
 import MIL.Common
 
 open Nat
-
+-- 简单介绍 type，term，value，proof的关系
 -- These are pieces of data.
 #check 2 + 2
+#eval 2 + 2
+-- 声明关键字 名字 : 类型 := 定义内容
+-- def f (x : ℕ) : ℕ := x + 3
 
-def f (x : ℕ) :=
-  x + 3
+def f : Nat → Nat := fun x => x + 3
+
+example : 1 + 1 = 2 := sorry
+
+theorem t1 : 1 + 1 = 2:= sorry
+
+lemma t2 : 1 + 1 = 2 := sorry
+
 
 #check f
+
+#check f 2
+
+#eval f 2
+
+#print f
 
 -- These are propositions, of type `Prop`.
 #check 2 + 2 = 4
@@ -19,8 +34,13 @@ def FermatLastTheorem :=
 #check FermatLastTheorem
 
 -- These are proofs of propositions.
-theorem easy : 2 + 2 = 4 :=
-  rfl
+theorem easy : 2 + 2 = 4 := rfl
+
+#check (easy : 2 + 2 = 4)
+
+#check (rfl : 2 + 3 = 5)
+
+#check (show 2 + 2 = 4 from rfl)
 
 #check easy
 
@@ -52,4 +72,3 @@ example : ∀ m n : Nat, Even n → Even (m * n) := by
 
 example : ∀ m n : Nat, Even n → Even (m * n) := by
   intros; simp [*, parity_simps]
-
